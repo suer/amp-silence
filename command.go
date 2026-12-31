@@ -127,7 +127,7 @@ func createAddCmd() *cobra.Command {
 	}
 
 	cmd.Flags().StringVarP(&opts.EndPoint, "endpoint", "e", "", "API endpoint URL (ex: https://aps-workspaces.ap-northeast-1.amazonaws.com/workspaces/ws-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/)")
-	cmd.MarkFlagRequired("endpoint")
+	cobra.CheckErr(cmd.MarkFlagRequired("endpoint"))
 	cmd.Flags().StringVarP(&opts.Query, "query", "q", "", "JMESPath query (ex: 'silenceID')")
 	cmd.Flags().BoolVarP(&opts.RawOutput, "raw-output", "r", false, "print string as raw output")
 
@@ -153,7 +153,7 @@ func createDeleteCommand() *cobra.Command {
 	}
 	cmd.Flags().StringVarP(&opts.SilenceId, "silenceid", "s", "", "silence id (ex: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)")
 	cmd.Flags().StringVarP(&opts.EndPoint, "endpoint", "e", "", "API endpoint URL (ex: https://aps-workspaces.ap-northeast-1.amazonaws.com/workspaces/ws-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/)")
-	cmd.MarkFlagRequired("endpoint")
+	cobra.CheckErr(cmd.MarkFlagRequired("endpoint"))
 	cmd.Flags().StringVarP(&opts.Query, "query", "q", "", "JMESPath query (ex: 'silenceID')")
 	cmd.Flags().BoolVarP(&opts.RawOutput, "raw-output", "r", false, "print string as raw output")
 
@@ -179,7 +179,7 @@ func createListCmd() *cobra.Command {
 	}
 
 	cmd.Flags().StringVarP(&opts.EndPoint, "endpoint", "e", "", "API endpoint URL (ex: https://aps-workspaces.ap-northeast-1.amazonaws.com/workspaces/ws-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/)")
-	cmd.MarkFlagRequired("endpoint")
+	cobra.CheckErr(cmd.MarkFlagRequired("endpoint"))
 	cmd.Flags().StringVarP(&opts.Query, "query", "q", "", "JMESPath query (ex: 'silenceID')")
 	cmd.Flags().BoolVarP(&opts.RawOutput, "raw-output", "r", false, "print string as raw output")
 

@@ -84,7 +84,9 @@ func RequestWithSigv4(httpMethod string, url string, body []byte) ([]byte, error
 	req.Header.Set("Content-Type", "application/json")
 
 	signer := v4.NewSigner()
-	signer.SignHTTP(ctx, credentials, req, hashString, "aps", cfg.Region, time.Now().UTC())
+	if err := signer.SignHTTP(ctx, credentials, req, hashString, "aps", cfg.Region, time.Now().UTC()); err != nil {
+		return nil, err
+	}
 	httpClient := &http.Client{
 		Timeout: timeout,
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
@@ -95,7 +97,7 @@ func RequestWithSigv4(httpMethod string, url string, body []byte) ([]byte, error
 	if err != nil {
 		return nil, err
 	}
-	defer response.Body.Close()
+	defer func() { _ = response.Body.Close() }()
 
 	responseBody, err := io.ReadAll(response.Body)
 	if err != nil {
