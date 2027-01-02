@@ -55,7 +55,7 @@ func rootCmd() *cobra.Command {
 }
 
 func applyJMESPath(query string, data []byte, rawOutput bool) ([]byte, error) {
-	var jsonData interface{}
+	var jsonData any
 	err := json.Unmarshal(data, &jsonData)
 	if err != nil {
 		return nil, err
